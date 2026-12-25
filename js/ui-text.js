@@ -42,7 +42,7 @@ const UI_TEXT = {
   },
   readBook: {
     en: "📖 Enjoyed these notes? Please read the full book, \"Co-Intelligence\" by Ethan Mollick, for all the stories, research and ideas.",
-    my: "📖 ဒီမှတ်စုတွေကို သဘောကျရင် ဇာတ်လမ်းတွေ၊ သုတေသနတွေနဲ့ အတွေးအခေါ်တွေ အပြည့်အစုံကို သိနိုင်ဖို့ Ethan Mollick ရေးတဲ့ \"Co-Intelligence\" စာအုပ် အပြည့်အစုံကို ဖတ်ကြည့်ပါ။",
+    my: "📖 ဒီမှတ်စုတွေကို သဘောကျရင် အပြည့်အစုံကို သိနိုင်ဖို့ Ethan Mollick ရေးတဲ့ \"Co-Intelligence\" စာအုပ် အပြည့်အစုံကို ဖတ်ကြည့်ပါ။",
   },
   howTitle: { en: "How to read this site", my: "ဒီဝဘ်ဆိုက်ကို ဘယ်လိုဖတ်မလဲ" },
   howSteps: {
