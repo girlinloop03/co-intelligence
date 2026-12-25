@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page fit phone screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glossary · Co-Intelligence Book Summary</title>
+  <meta name="description" content="Co-Intelligence Book Summary: bilingual (English + Burmese) chapter notes on Co-Intelligence by Ethan Mollick.">
+  <!-- Fonts from Google:
+       Newsreader      = the "human" font (a book-like serif)
+       JetBrains Mono  = the "AI" font (computer-like letters)
+       Noto Sans       = easy-to-read body text
+       Noto Sans/Serif Myanmar = Burmese letters -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=JetBrains+Mono:wght@500;700&family=Noto+Sans:wght@400;600&family=Noto+Sans+Myanmar:wght@400;600;700&family=Noto+Serif+Myanmar:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="glossary">
+
+  <!-- Thin line at the very top that fills up as you scroll down -->
+  <div id="read-bar" class="read-bar"></div>
+
+  <!-- ===== HEADER (same on every page) ===== -->
+  <header class="site-header">
+    <a class="logo" href="index.html">
+      <span class="logo-mark" aria-hidden="true"><i></i><i></i></span>
+      <span data-text="siteTitle">Co-Intelligence Book Summary</span>
+    </a>
+    <nav>
+      <a href="index.html#chapters" data-text="navChapters">Chapters</a>
+      <a href="glossary.html" data-text="navGlossary">Glossary</a>
+      <button id="lang-toggle" class="lang-toggle" type="button">မြန်မာ</button>
+    </nav>
+  </header>
+
+  <!-- Glossary uses the "AI side" style: deep blue + computer font -->
+  <section class="glossary-top">
+    <div class="glossary-top-inner">
+      <p class="kicker">A → Z</p>
+      <h1 class="mono" data-text="glossaryTitle"></h1>
+      <p data-text="glossaryIntro"></p>
+      <!-- Type here to filter the terms -->
+      <input id="glossary-search" class="search" type="search" autocomplete="off">
+    </div>
+  </section>
+
+  <main class="glossary-main">
+    <!-- app.js collects every term from chapters.js and lists them here -->
+    <div id="glossary-list" class="glossary"></div>
+  </main>
+
+  <!-- ===== FOOTER (same on every page) ===== -->
+  <footer class="site-footer">
+    <span class="logo-mark" aria-hidden="true"><i></i><i></i></span>
+    <p data-text="footer">Built after hours by Girl in the Loop · In The Loop Studio</p>
+  </footer>
+
+  <!-- Order matters: data first, then the code that uses the data -->
+  <script src="js/chapters.js"></script>
+  <script src="js/ui-text.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

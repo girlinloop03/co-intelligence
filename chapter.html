@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page fit phone screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter · Co-Intelligence Book Summary</title>
+  <meta name="description" content="Co-Intelligence Book Summary: bilingual (English + Burmese) chapter notes on Co-Intelligence by Ethan Mollick.">
+  <!-- Fonts from Google:
+       Newsreader      = the "human" font (a book-like serif)
+       JetBrains Mono  = the "AI" font (computer-like letters)
+       Noto Sans       = easy-to-read body text
+       Noto Sans/Serif Myanmar = Burmese letters -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=JetBrains+Mono:wght@500;700&family=Noto+Sans:wght@400;600&family=Noto+Sans+Myanmar:wght@400;600;700&family=Noto+Serif+Myanmar:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="chapter">
+
+  <!-- Thin line at the very top that fills up as you scroll down -->
+  <div id="read-bar" class="read-bar"></div>
+
+  <!-- ===== HEADER (same on every page) ===== -->
+  <header class="site-header">
+    <a class="logo" href="index.html">
+      <span class="logo-mark" aria-hidden="true"><i></i><i></i></span>
+      <span data-text="siteTitle">Co-Intelligence Book Summary</span>
+    </a>
+    <nav>
+      <a href="index.html#chapters" data-text="navChapters">Chapters</a>
+      <a href="glossary.html" data-text="navGlossary">Glossary</a>
+      <button id="lang-toggle" class="lang-toggle" type="button">မြန်မာ</button>
+    </nav>
+  </header>
+
+  <!-- Top of the chapter: the book's painted cover art behind the title (app.js fills it) -->
+  <section id="chapter-top" class="chapter-top"></section>
+
+  <div class="chapter-layout">
+    <!-- Little menu of the 6 sections (shows on the side on laptops) -->
+    <nav id="toc" class="toc" aria-label="In this chapter"></nav>
+
+    <main class="chapter-main">
+      <article id="chapter"></article>
+
+      <!-- "Up next" card, so readers keep going -->
+      <a id="up-next" class="up-next reveal"></a>
+
+      <nav class="chapter-nav">
+        <a id="prev-link" data-text="prevChapter"></a>
+        <a id="next-link" data-text="nextChapter"></a>
+      </nav>
+    </main>
+  </div>
+
+  <!-- ===== FOOTER (same on every page) ===== -->
+  <footer class="site-footer">
+    <span class="logo-mark" aria-hidden="true"><i></i><i></i></span>
+    <p data-text="footer">Built after hours by Girl in the Loop · In The Loop Studio</p>
+  </footer>
+
+  <!-- Order matters: data first, then the code that uses the data -->
+  <script src="js/chapters.js"></script>
+  <script src="js/ui-text.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page fit phone screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Co-Intelligence Book Summary · Girl in the Loop</title>
+  <meta name="description" content="Co-Intelligence Book Summary: bilingual (English + Burmese) chapter notes on Co-Intelligence by Ethan Mollick.">
+  <!-- Fonts from Google:
+       Newsreader      = the "human" font (a book-like serif)
+       JetBrains Mono  = the "AI" font (computer-like letters)
+       Noto Sans       = easy-to-read body text
+       Noto Sans/Serif Myanmar = Burmese letters -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=JetBrains+Mono:wght@500;700&family=Noto+Sans:wght@400;600&family=Noto+Sans+Myanmar:wght@400;600;700&family=Noto+Serif+Myanmar:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+
+  <!-- Thin line at the very top that fills up as you scroll down -->
+  <div id="read-bar" class="read-bar"></div>
+
+  <!-- ===== HEADER (same on every page) ===== -->
+  <header class="site-header">
+    <a class="logo" href="index.html">
+      <span class="logo-mark" aria-hidden="true"><i></i><i></i></span>
+      <span data-text="siteTitle">Co-Intelligence Book Summary</span>
+    </a>
+    <nav>
+      <a href="index.html#chapters" data-text="navChapters">Chapters</a>
+      <a href="glossary.html" data-text="navGlossary">Glossary</a>
+      <button id="lang-toggle" class="lang-toggle" type="button">မြန်မာ</button>
+    </nav>
+  </header>
+
+  <!-- ===== 1. COVER: the photo of a human hand meeting a robot hand ===== -->
+  <section class="cover">
+    <div class="cover-inner">
+      <p class="kicker" data-text="coverKicker"></p>
+      <h1 class="cover-title">Co-Intelligence</h1>
+      <p class="cover-sub" data-text="coverSub"></p>
+      <p class="cover-text" data-text="heroTitle"></p>
+      <div class="buttons">
+        <a class="btn btn-light" href="#chapters" data-text="startReading"></a>
+        <a class="btn btn-line" href="glossary.html" data-text="navGlossary"></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2. TWO SIDES: the human side (about the book) and the AI side (how to read) ===== -->
+  <section class="split">
+    <div class="side side-human">
+      <div class="side-inner">
+        <p class="side-tag" data-text="sideHuman"></p>
+        <div class="about">
+          <figure class="book reveal">
+            <img src="images/book-cover.jpg" alt="Cover of Co-Intelligence by Ethan Mollick" width="240" height="362">
+            <figcaption data-text="coverCredit"></figcaption>
+          </figure>
+          <div class="reveal">
+            <h2 class="serif" data-text="aboutTitle"></h2>
+            <p data-text="bookIntro"></p>
+            <p class="disclaimer-note" data-text="disclaimer"></p>
+            <p class="read-book" data-text="readBook"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="side side-ai">
+      <div class="side-inner">
+        <p class="side-tag" data-text="sideAI"></p>
+        <h2 class="mono reveal" data-text="howTitle"></h2>
+        <!-- app.js fills this list from UI_TEXT.howSteps -->
+        <ol id="how-list" class="how-list"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. CHAPTER MAP: a line down the middle where the two sides meet ===== -->
+  <section id="chapters" class="map">
+    <header class="map-head reveal">
+      <h2 class="serif" data-text="mapTitle"></h2>
+      <p data-text="mapIntro"></p>
+      <!-- 9 small bars, one per chapter (app.js) -->
+      <div id="progress-bars" class="progress-bars"></div>
+      <p id="progress-text" class="progress-text"></p>
+    </header>
+
+    <div id="timeline" class="timeline">
+      <!-- the middle line, and the part that "fills" as you scroll -->
+      <div class="seam" aria-hidden="true"><div id="seam-fill" class="seam-fill"></div></div>
+      <!-- app.js puts the Part markers and chapter cards in here -->
+      <div id="timeline-items"></div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER (same on every page) ===== -->
+  <footer class="site-footer">
+    <span class="logo-mark" aria-hidden="true"><i></i><i></i></span>
+    <p data-text="footer">Built after hours by Girl in the Loop · In The Loop Studio</p>
+  </footer>
+
+  <!-- Order matters: data first, then the code that uses the data -->
+  <script src="js/chapters.js"></script>
+  <script src="js/ui-text.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

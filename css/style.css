@@ -1,0 +1,476 @@
+/* =============================================================
+   style.css — how the site looks
+
+   IDEA: "where human and AI meet".
+   - The HUMAN side is warm paper with a book-like serif font.
+   - The AI side is deep blue with a computer-like mono font.
+   - A thin glowing line (the "seam") runs down the chapter map,
+     where the two sides meet. That's co-intelligence.
+   Motion is calm: things gently fade up as you scroll. Nothing blinks.
+
+   "Mobile first": the main rules are for phones. The @media
+   rules at the bottom change the layout on bigger screens.
+   ============================================================= */
+
+/* ---------- 1. Colours & fonts (change them in one place!) ---------- */
+:root {
+  /* Human side */
+  --paper:  #f6f1e8;
+  --paper2: #ece4d6;
+  --ink:    #1c1a17;
+  --muted:  #6b645a;
+  --line:   #ddd3c2;
+
+  /* AI side */
+  --navy:   #0b1a33;
+  --navy2:  #13284b;
+  --cyan:   #6fd8ff;
+  --mist:   #b8c7dd;   /* soft text on navy */
+
+  /* Where they meet: the warm spark from the photo */
+  --spark:  #ff9a4d;
+
+  --serif: "Newsreader", "Noto Serif Myanmar", Georgia, serif;
+  --mono:  "JetBrains Mono", "Noto Sans Myanmar", monospace;
+  --sans:  "Noto Sans", "Noto Sans Myanmar", sans-serif;
+}
+
+/* Burmese: Myanmar fonts first, and more room for the tall letters */
+html[lang="my"] {
+  --serif: "Noto Serif Myanmar", "Newsreader", serif;
+  --mono:  "Noto Sans Myanmar", "JetBrains Mono", sans-serif;
+  --sans:  "Noto Sans Myanmar", "Noto Sans", sans-serif;
+}
+
+/* ---------- 2. Basics ---------- */
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.75 var(--sans);
+  overflow-x: clip;
+}
+html[lang="my"] body { line-height: 2.05; }
+
+h1, h2, h3 { margin: 0 0 0.7rem; line-height: 1.15; }
+html[lang="my"] h1, html[lang="my"] h2, html[lang="my"] h3 { line-height: 1.7; }
+.serif { font-family: var(--serif); font-weight: 700; }
+.mono  { font-family: var(--mono);  font-weight: 700; }
+a { color: inherit; }
+
+.kicker {
+  margin: 0 0 1rem;
+  font: 500 0.85rem var(--mono);
+  color: var(--cyan);
+}
+
+/* ---------- 3. Reading line (fills as you scroll) ---------- */
+.read-bar {
+  position: fixed; top: 0; left: 0; z-index: 30;
+  height: 3px; width: 0;
+  background: linear-gradient(90deg, var(--spark), var(--cyan));
+}
+
+/* ---------- 4. Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.4rem 1rem;
+  padding: 0.65rem 1.1rem;
+  background: rgba(246, 241, 232, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.logo {
+  display: flex; align-items: center; gap: 0.6rem;
+  font: 700 1.05rem var(--serif);
+  text-decoration: none;
+}
+/* Logo: two half-circles meeting = human + AI */
+.logo-mark { display: flex; gap: 2px; flex: none; }
+.logo-mark i { width: 9px; height: 18px; border-radius: 9px 0 0 9px; background: var(--spark); }
+.logo-mark i + i { border-radius: 0 9px 9px 0; background: var(--navy); }
+
+.site-header nav { display: flex; align-items: center; gap: 1.1rem; font-size: 0.92rem; }
+.site-header nav a { text-decoration: none; color: var(--muted); }
+.site-header nav a:hover { color: var(--ink); }
+
+.lang-toggle {
+  min-height: 40px; padding: 0.15rem 1rem;
+  border: 1.5px solid var(--navy); border-radius: 999px;
+  background: var(--navy); color: #fff;
+  font: 600 0.9rem "Noto Sans Myanmar", "Noto Sans", sans-serif;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.lang-toggle:hover { background: transparent; color: var(--navy); }
+
+/* ---------- 5. Cover (home page) ---------- */
+.cover {
+  position: relative;
+  display: flex; align-items: flex-end;
+  min-height: min(88vh, 780px);
+  padding: 7rem 1.25rem 3rem;
+  /* dark at the bottom so the words are easy to read; photo shows through at the top */
+  background:
+    linear-gradient(180deg, rgba(11,26,51,0.1) 0%, rgba(11,26,51,0.55) 45%, rgba(11,26,51,0.96) 100%),
+    url("../images/hero-hands.jpg") 55% 40% / cover no-repeat,
+    var(--navy);
+  color: #fff;
+}
+.cover-inner { width: 100%; max-width: 1120px; margin: 0 auto; }
+.cover-title {
+  margin: 0;
+  font: 700 clamp(3rem, 13vw, 7.5rem)/0.95 "Newsreader", Georgia, serif;
+  letter-spacing: -0.02em;
+}
+.cover-sub {
+  margin: 0.6rem 0 1.4rem;
+  font: italic 500 clamp(1.25rem, 4vw, 1.9rem)/1.3 var(--serif);
+  color: var(--spark);
+}
+html[lang="my"] .cover-sub { font-style: normal; line-height: 1.8; }
+.cover-text { max-width: 33em; margin: 0 0 1.8rem; color: var(--mist); }
+
+.buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 48px;
+  padding: 0.4rem 1.5rem; border-radius: 999px;
+  font-weight: 600; text-decoration: none;
+  transition: transform 0.2s, background 0.2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-light { background: var(--paper); color: var(--navy); }
+.btn-light::after { content: "↓"; }
+.btn-line  { border: 1.5px solid rgba(255,255,255,0.45); color: #fff; }
+.btn-line:hover { background: rgba(255,255,255,0.1); }
+
+/* ---------- 6. The two sides ---------- */
+.split { display: grid; }
+.side { padding: 3.5rem 1.25rem; }
+.side-inner { max-width: 540px; margin: 0 auto; }
+.side-tag {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  margin: 0 0 1.6rem;
+  font: 500 0.8rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em;
+}
+.side-tag::before { content: ""; width: 26px; height: 2px; background: currentColor; }
+
+.side-human { background: var(--paper); }
+.side-human .side-tag { color: var(--spark); }
+.about { display: grid; gap: 1.8rem; }
+.about h2 { font-size: 2rem; }
+.book { margin: 0; max-width: 180px; }
+.book img {
+  display: block; width: 100%; height: auto;
+  border-radius: 3px 8px 8px 3px;
+  box-shadow: -4px 0 0 rgba(0,0,0,0.12) inset, 0 18px 40px rgba(28,26,23,0.25);
+}
+.book figcaption { margin-top: 0.7rem; font-size: 0.72rem; color: var(--muted); line-height: 1.5; }
+
+.side-ai { background: var(--navy); color: #fff; }
+.side-ai .side-tag { color: var(--cyan); }
+.side-ai h2 { font-size: 1.6rem; color: #fff; }
+.how-list { list-style: none; margin: 1.4rem 0 0; padding: 0; counter-reset: step; }
+.how-list li {
+  counter-increment: step;
+  display: grid; grid-template-columns: 3rem 1fr; gap: 0.8rem;
+  padding: 1rem 0;
+  border-top: 1px solid rgba(184,199,221,0.18);
+  color: var(--mist);
+}
+.how-list li::before {
+  content: "0" counter(step);
+  font: 700 1rem var(--mono); color: var(--cyan);
+  padding-top: 0.1rem;
+}
+
+/* ---------- 7. Chapter map ---------- */
+.map { padding: 4.5rem 1.25rem 3rem; }
+.map-head { max-width: 640px; margin: 0 auto 3rem; text-align: center; }
+.map-head h2 { font-size: clamp(2rem, 7vw, 3rem); }
+.map-head p { color: var(--muted); margin: 0; }
+
+.progress-bars { display: flex; justify-content: center; gap: 5px; margin: 1.5rem 0 0.6rem; }
+.progress-bars span {
+  width: 28px; height: 6px; border-radius: 3px;
+  background: var(--line);
+}
+.progress-bars span.done { background: linear-gradient(90deg, var(--spark), var(--cyan)); }
+.progress-text { font: 500 0.85rem var(--mono); }
+
+/* The timeline: on phones the line is on the left, cards on the right */
+.timeline { position: relative; max-width: 1000px; margin: 0 auto; }
+.seam {
+  position: absolute; top: 0; bottom: 0; left: 15px; width: 2px;
+  background: var(--line);
+}
+.seam-fill {
+  width: 100%; height: 0;
+  background: linear-gradient(180deg, var(--spark), var(--cyan));
+}
+
+.part-marker {
+  position: relative;
+  display: flex; align-items: center; gap: 0.9rem;
+  margin: 0 0 1.4rem; padding-left: 0;
+}
+.part-marker .knot {
+  width: 32px; height: 32px; flex: none; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--navy); color: var(--cyan);
+  font: 700 0.75rem "JetBrains Mono", monospace;
+  box-shadow: 0 0 0 6px var(--paper);
+}
+.part-marker h3 { margin: 0; font: 700 1.6rem var(--serif); }
+.part-marker small { display: block; font: 500 0.78rem var(--mono); color: var(--muted); }
+
+.ch-item { position: relative; padding-left: 48px; margin-bottom: 1.1rem; }
+.ch-item::before {              /* the dot on the line */
+  content: ""; position: absolute; left: 10px; top: 1.7rem;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--paper); border: 2px solid var(--muted);
+}
+.ch-item.done::before { background: var(--spark); border-color: var(--spark); box-shadow: 0 0 0 5px rgba(255,154,77,0.2); }
+
+.ch-card {
+  display: block; position: relative; overflow: hidden;
+  padding: 1.3rem 1.4rem 1.2rem;
+  border-radius: 16px;
+  text-decoration: none;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.ch-card:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(11,26,51,0.14); }
+.ch-num { font: 700 0.8rem var(--mono); letter-spacing: 0.05em; }
+.ch-title { display: block; margin: 0.35rem 0 0.9rem; font: 700 1.45rem/1.25 var(--serif); }
+html[lang="my"] .ch-title { font-size: 1.2rem; line-height: 1.8; }
+.ch-status {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font: 500 0.78rem var(--mono);
+}
+.ch-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: 0.6; }
+.ch-item.done .ch-status::after { content: "→"; }
+
+/* Odd chapters = human style card, even chapters = AI style card */
+.ch-card.human { background: #fff; border: 1px solid var(--line); color: var(--ink); }
+.ch-card.human .ch-num, .ch-card.human .ch-status { color: var(--muted); }
+.ch-card.ai { background: var(--navy); color: #fff; }
+.ch-card.ai .ch-num { color: var(--cyan); }
+.ch-card.ai .ch-status { color: var(--mist); }
+.ch-card.ai .ch-title { font-family: var(--mono); font-size: 1.25rem; line-height: 1.4; }
+
+/* A faded big number in the corner of each card */
+.ch-card .ghost {
+  position: absolute; right: 0.8rem; bottom: -1.2rem;
+  font: 700 5.5rem/1 "Newsreader", serif; opacity: 0.07;
+  pointer-events: none;
+}
+.ch-card.ai .ghost { font-family: "JetBrains Mono", monospace; opacity: 0.1; }
+
+.part-gap { height: 2.2rem; }
+
+/* ---------- 8. Chapter page ---------- */
+.chapter-top {
+  padding: 4.5rem 1.25rem 2.8rem;
+  background:
+    linear-gradient(180deg, rgba(28,26,23,0.35), rgba(28,26,23,0.88)),
+    url("../images/cover-art.jpg") 50% 30% / cover no-repeat,
+    var(--ink);
+  color: #fff;
+}
+.chapter-top-inner { max-width: 1120px; margin: 0 auto; }
+.chapter-top .kicker { color: var(--spark); }
+.chapter-top h1 { font: 700 clamp(2.4rem, 9vw, 4.8rem)/1.02 var(--serif); margin: 0; max-width: 14em; }
+html[lang="my"] .chapter-top h1 { font-size: clamp(1.9rem, 7vw, 3.2rem); line-height: 1.6; }
+
+.chapter-layout { max-width: 1120px; margin: 0 auto; padding: 2.5rem 1.25rem 1rem; display: grid; gap: 2rem; }
+
+.toc { display: none; }   /* shown on laptops only, see the bottom of this file */
+.toc p { font: 500 0.78rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 0.8rem; }
+.toc a {
+  display: block; padding: 0.35rem 0 0.35rem 0.9rem;
+  border-left: 2px solid var(--line);
+  color: var(--muted); text-decoration: none; font-size: 0.92rem; line-height: 1.5;
+}
+.toc a:hover, .toc a.active { color: var(--ink); border-left-color: var(--spark); }
+
+.chapter-main { max-width: 720px; }
+
+.sec { padding: 2rem 0; border-top: 1px solid var(--line); }
+.sec:first-child { border-top: 0; padding-top: 0; }
+.sec h2 { display: flex; align-items: baseline; gap: 0.8rem; font: 700 1.6rem var(--serif); }
+.sec h2 .n { font: 700 0.85rem var(--mono); color: var(--spark); }
+.sec ul { padding-left: 1.2rem; margin: 0; }
+.sec li { margin-bottom: 0.5rem; }
+.sec li::marker { color: var(--spark); }
+
+/* Big idea: a large quote-like block */
+.sec.big-idea p { font: 500 clamp(1.3rem, 4.5vw, 1.7rem)/1.5 var(--serif); margin: 0; }
+html[lang="my"] .sec.big-idea p { line-height: 2; }
+
+/* Tech terms: the AI style */
+.terms { display: grid; gap: 0.8rem; }
+.term-card { background: var(--navy); color: var(--mist); border-radius: 14px; padding: 1rem 1.2rem; }
+.term-card b { display: block; font: 700 1.05rem var(--mono); color: var(--cyan); margin-bottom: 0.2rem; }
+
+/* My reflection: like a handwritten note */
+.note {
+  background: #fffdf8;
+  border-left: 4px solid var(--spark);
+  border-radius: 4px 14px 14px 4px;
+  padding: 1.2rem 1.4rem;
+  font: italic 500 1.15rem/2rem var(--serif);
+}
+html[lang="my"] .note { font-style: normal; }
+
+.empty { color: var(--muted); font-style: italic; }
+
+.coming-soon {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  border: 1.5px dashed var(--line); border-radius: 18px;
+  background: #fff;
+}
+.coming-soon h2 { font: 700 1.6rem var(--serif); margin-top: 0.6rem; }
+.coming-soon p { color: var(--muted); margin: 0; }
+.coming-soon .icon { font-size: 2.4rem; }
+
+.up-next {
+  display: block; margin: 2.5rem 0 1rem; padding: 1.4rem 1.5rem;
+  border-radius: 18px; text-decoration: none;
+  background: var(--navy); color: #fff;
+  transition: transform 0.25s;
+}
+.up-next:hover { transform: translateY(-3px); }
+.up-next small { display: block; font: 500 0.8rem var(--mono); color: var(--cyan); }
+.up-next strong { font: 700 1.5rem/1.3 var(--serif); }
+html[lang="my"] .up-next strong { font-size: 1.25rem; line-height: 1.8; }
+
+.chapter-nav { display: flex; justify-content: space-between; margin: 1rem 0 2rem; font-size: 0.92rem; }
+.chapter-nav a { text-decoration: none; color: var(--muted); }
+.chapter-nav a:hover { color: var(--ink); }
+
+/* ---------- 9. Glossary ---------- */
+.glossary-top { background: var(--navy); color: var(--mist); padding: 4rem 1.25rem 2.5rem; }
+.glossary-top-inner { max-width: 760px; margin: 0 auto; }
+.glossary-top h1 { color: #fff; font-size: clamp(2.2rem, 8vw, 3.4rem); }
+.search {
+  width: 100%; min-height: 52px; margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  font: 16px var(--mono);
+  color: #fff; background: var(--navy2);
+  border: 1.5px solid rgba(184,199,221,0.3); border-radius: 12px;
+}
+.search::placeholder { color: var(--mist); opacity: 0.7; }
+.search:focus { outline: none; border-color: var(--cyan); }
+
+.glossary-main { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.25rem; }
+.term { padding: 1.4rem 0; border-bottom: 1px solid var(--line); }
+.term h3 { font: 700 1.3rem var(--mono); margin-bottom: 0.3rem; }
+.term p { margin: 0 0 0.4rem; }
+.term .from { font: 500 0.8rem var(--mono); color: var(--spark); text-decoration: none; }
+
+/* ---------- 10. Footer ---------- */
+.site-footer {
+  display: flex; flex-direction: column; align-items: center; gap: 0.7rem;
+  padding: 2.5rem 1rem; margin-top: 2rem;
+  background: var(--navy); color: var(--mist);
+  font: 500 0.82rem var(--mono); text-align: center;
+}
+.site-footer p { margin: 0; }
+.site-footer .logo-mark i + i { background: var(--cyan); }
+
+/* ---------- 11. Gentle fade-up as things scroll into view ---------- */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.show { opacity: 1; transform: none; }
+
+/* People who turn off animations in their phone settings get none */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* ---------- 12. Bigger screens (tablets & laptops) ---------- */
+@media (min-width: 760px) {
+  .site-header { padding: 0.75rem 2rem; }
+  /* Laptops: photo on the right (its dark left edge blends into the navy),
+     words on the left, so the two hands stay visible */
+  .cover {
+    align-items: center;
+    padding: 6rem 2.5rem;
+    background:
+      linear-gradient(90deg, var(--navy) 0%, rgba(11,26,51,0.85) 30%, rgba(11,26,51,0) 65%),
+      url("../images/hero-hands.jpg") right center / auto 100% no-repeat,
+      var(--navy);
+  }
+  .cover-inner > *:not(.cover-title) { max-width: 560px; }
+  .cover-title { font-size: clamp(4rem, 8vw, 7rem); }
+
+  /* The two sides sit next to each other */
+  .split { grid-template-columns: 1fr 1fr; }
+  .side { padding: 5rem 3rem; }
+  .about { grid-template-columns: 150px 1fr; align-items: start; }
+
+  /* Timeline: line in the middle, cards on alternating sides */
+  .seam { left: 50%; margin-left: -1px; }
+  .part-marker { justify-content: center; flex-direction: column; text-align: center; gap: 0.4rem; }
+  .part-marker .knot { width: 40px; height: 40px; }
+  .ch-item { width: 50%; padding-left: 0; padding-right: 2.6rem; }
+  .ch-item.right { margin-left: 50%; padding-left: 2.6rem; padding-right: 0; }
+  .ch-item::before { left: auto; right: -7px; }
+  .ch-item.right::before { right: auto; left: -7px; }
+
+  .chapter-top { padding: 6rem 2.5rem 3.5rem; }
+  .chapter-layout { padding: 3rem 2.5rem 1rem; }
+}
+
+@media (min-width: 1000px) {
+  .chapter-layout { grid-template-columns: 200px minmax(0, 1fr); gap: 4rem; }
+  .toc { display: block; position: sticky; top: 90px; align-self: start; }
+}
+
+/* Optional picture in a chapter section (e.g. the LLM picture) */
+.sec-img { display: block; width: 100%; height: auto; border-radius: 14px; margin: 0.4rem 0 1rem; }
+
+/* Optional "spotlight" box under the key lessons */
+.spotlight {
+  margin-top: 1.4rem; padding: 1.3rem 1.4rem;
+  background: var(--navy); color: var(--mist);
+  border-radius: 16px; border-left: 4px solid var(--spark);
+}
+.spotlight h3 { font: 700 1.3rem/1.3 var(--mono); color: #fff; }
+html[lang="my"] .spotlight h3 { line-height: 1.8; }
+.spotlight p { margin: 0; }
+.note p { margin: 0 0 1rem; }
+.note p:last-child { margin-bottom: 0; }
+.spotlight p { margin: 0 0 0.8rem; }
+.spotlight p:last-child { margin-bottom: 0; }
+.spotlight h4 { margin: 1.2rem 0 0.4rem; font: 700 1rem var(--mono); color: var(--spark); }
+.spotlight ul { margin: 0 0 0.8rem; padding-left: 1.2rem; }
+.spotlight li::marker { color: var(--cyan); }
+.spotlight h4:first-child { margin-top: 0.2rem; }
+.note h4 { margin: 0 0 0.8rem; font: 700 1.2rem var(--serif); font-style: normal; color: var(--ink); }
+.note p { margin: 0 0 1rem; }
+
+/* Optional picture under a key lesson (e.g. Chapter 3 rules) */
+.lesson-img { display: block; width: 100%; max-width: 520px; height: auto; border-radius: 14px; margin: 0.8rem 0 1.2rem; }
+
+/* Disclaimer note (home page, About the book) and book credit in the footer */
+.disclaimer-note {
+  margin-top: 1rem; padding: 0.8rem 1rem;
+  border-left: 3px solid var(--spark); background: rgba(255, 154, 77, 0.08);
+  border-radius: 8px; font-size: 0.9rem; line-height: 1.6;
+}
+html[lang="my"] .disclaimer-note { line-height: 2; }
+.site-footer .footer-credit { max-width: 640px; opacity: 0.7; font-size: 0.75rem; line-height: 1.6; }
+html[lang="my"] .site-footer .footer-credit { line-height: 2; }
+
+/* Space between paragraphs when a big idea has more than one */
+.sec.big-idea p + p { margin-top: 1rem; }
+
+.disclaimer-note { white-space: pre-line; }
+
+.read-book { margin-top: 0.9rem; font-weight: 600; }
